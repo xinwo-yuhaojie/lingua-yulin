@@ -73,6 +73,11 @@ export default function GrammarModule({ questions, onFinish, onProgress }) {
         <>
           <Feedback correct={picked === q.a} correctText={q.o[q.a]}>
             <p className="feedback-explain">{q.e}</p>
+            {q.src && (
+              <a className="source-link" href={q.src} target="_blank" rel="noreferrer">
+                查看语法说明
+              </a>
+            )}
           </Feedback>
           <div className="stage-actions">
             <button type="button" className="btn btn-primary btn-block" onClick={next}>

@@ -83,7 +83,14 @@ export default function PoliticsMistakes() {
                 <span className="right">正确答案：{correctAnswerText(mistake)}</span>
               </div>
               <p className="mistake-book-explain">{mistake.explain}</p>
-              <p className="mistake-book-source">依据：{mistake.source}</p>
+              <p className="mistake-book-source">
+                依据：{mistake.source}
+                {mistake.sourceUrl && (
+                  <a className="source-link" href={mistake.sourceUrl} target="_blank" rel="noreferrer">
+                    查看原文
+                  </a>
+                )}
+              </p>
             </article>
           ))}
         </div>

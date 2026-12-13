@@ -84,7 +84,8 @@ export const LANGUAGES = LANGS.map((lang) => {
         meaning: w[2],
         example: w[3],
         exampleCn: w[4],
-        pos: w[5]
+        pos: w[5],
+        sourceUrl: w[6]
       }))
 
       const vocabLesson = {
@@ -97,7 +98,8 @@ export const LANGUAGES = LANGS.map((lang) => {
         payload: { words }
       }
 
-      const grammarQuestions = c.grammar.slice(unitIndex * 4, unitIndex * 4 + 4)
+      const grammarPerUnit = Math.floor(c.grammar.length / level.units.length)
+      const grammarQuestions = c.grammar.slice(unitIndex * grammarPerUnit, unitIndex * grammarPerUnit + grammarPerUnit)
       const grammarLesson = {
         id: `${lang.code}-${level.code}-g${unitIndex + 1}`,
         type: 'grammar',
@@ -133,7 +135,15 @@ export const LANGUAGES = LANGS.map((lang) => {
     ...lang,
     levels,
     lessonCount: levels.reduce((n, lv) => n + lv.units.reduce((m, u) => m + u.lessons.length, 0), 0),
-    wordCount: levels.reduce((n, lv) => n + lv.units.reduce((m, u) => m + u.lessons.filter((x) => x.type === 'vocab').length * 6, 0), 0)
+    wordCount: levels.reduce(
+      (n, lv) =>
+        n +
+        lv.units.reduce(
+          (m, u) => m + u.lessons.filter((x) => x.type === 'vocab').reduce((k, l) => k + l.payload.words.length, 0),
+          0
+        ),
+      0
+    )
   }
 })
 

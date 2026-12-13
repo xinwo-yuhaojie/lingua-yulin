@@ -126,6 +126,23 @@
   color: var(--muted-2);
 }
 
+/* ---------- 出处链接 ---------- */
+.source-link {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--accent, #8a4f33);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.source-link:hover {
+  opacity: 0.72;
+}
+
 @media (max-width: 900px) {
   .mobile-track {
     padding: 4px 8px;

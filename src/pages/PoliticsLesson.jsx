@@ -112,6 +112,7 @@ export default function PoliticsLesson({ moduleId }) {
         correct: question.options[question.answer],
         explain: question.explain,
         source: question.source,
+        sourceUrl: question.sourceUrl,
         correctFlag: index === question.answer
       }
     ])
@@ -155,6 +156,7 @@ export default function PoliticsLesson({ moduleId }) {
         correct: question.answers.map((i) => question.options[i]).join('；'),
         explain: question.explain,
         source: question.source,
+        sourceUrl: question.sourceUrl,
         correctFlag
       }
     ])
@@ -244,6 +246,11 @@ export default function PoliticsLesson({ moduleId }) {
                 )}
                 <p className="politics-card-source">
                   <Icon name="book" size={14} /> 依据：{cards[cardIndex].source}
+                  {cards[cardIndex].sourceUrl && (
+                    <a className="source-link" href={cards[cardIndex].sourceUrl} target="_blank" rel="noreferrer">
+                      查看原文
+                    </a>
+                  )}
                 </p>
               </article>
 
@@ -293,7 +300,14 @@ export default function PoliticsLesson({ moduleId }) {
                 <>
                   <Feedback correct={picked === singleQuestion.answer} correctText={singleQuestion.options[singleQuestion.answer]}>
                     <p className="feedback-explain">{singleQuestion.explain}</p>
-                    <p className="feedback-tip"><Icon name="book" size={14} /> 依据：{singleQuestion.source}</p>
+                    <p className="feedback-tip">
+                      <Icon name="book" size={14} /> 依据：{singleQuestion.source}
+                      {singleQuestion.sourceUrl && (
+                        <a className="source-link" href={singleQuestion.sourceUrl} target="_blank" rel="noreferrer">
+                          查看原文
+                        </a>
+                      )}
+                    </p>
                   </Feedback>
                   <div className="stage-actions">
                     <button type="button" className="btn btn-primary btn-block" onClick={nextSingle}>
@@ -359,7 +373,14 @@ export default function PoliticsLesson({ moduleId }) {
                     correctText={multipleQuestion.answers.map((i) => multipleQuestion.options[i]).join('；')}
                   >
                     <p className="feedback-explain">{multipleQuestion.explain}</p>
-                    <p className="feedback-tip"><Icon name="book" size={14} /> 依据：{multipleQuestion.source}</p>
+                    <p className="feedback-tip">
+                      <Icon name="book" size={14} /> 依据：{multipleQuestion.source}
+                      {multipleQuestion.sourceUrl && (
+                        <a className="source-link" href={multipleQuestion.sourceUrl} target="_blank" rel="noreferrer">
+                          查看原文
+                        </a>
+                      )}
+                    </p>
                   </Feedback>
                   <div className="stage-actions">
                     <button type="button" className="btn btn-primary btn-block" onClick={nextMultiple}>

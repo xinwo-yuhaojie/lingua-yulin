@@ -17,14 +17,22 @@ function seededShuffle(list, seed) {
 }
 
 function buildQuestions(words) {
-  const picks = [words[0], words[3], words[1], words[4]].filter(Boolean)
+  const indexes = words.length > 6 ? [0, 3, 1, 4, 6, 8] : [0, 3, 1, 4]
+  const picks = indexes.map((i) => words[i]).filter(Boolean)
+  const half = Math.ceil(picks.length / 2)
   return picks.map((word, i) => {
-    const reverse = i >= 2
+    const reverse = i >= half
     const correct = reverse ? word.word : word.meaning
     const pool = words
       .filter((w) => w.id !== word.id)
       .map((w) => (reverse ? w.word : w.meaning))
-    const options = seededShuffle([correct, ...pool.slice(0, 3)], i + 3)
+      .filter((value) => value !== correct)
+    const distractors = []
+    for (const candidate of seededShuffle(pool, i + 11)) {
+      if (distractors.length === 3) break
+      if (!distractors.includes(candidate)) distractors.push(candidate)
+    }
+    const options = seededShuffle([correct, ...distractors], i + 3)
     return {
       word,
       reverse,
@@ -135,6 +143,17 @@ export default function VocabModule({ words, langCode, onFinish, onProgress }) {
               <h2 className="word-meaning">{word.meaning}</h2>
               <p className="word-example">{word.example}</p>
               <p className="word-example-cn">{word.exampleCn}</p>
+              {word.sourceUrl && (
+                <a
+                  className="source-link"
+                  href={word.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  查看词典释义
+                </a>
+              )}
               <span className="flash-hint">点击翻回，再看一眼</span>
             </div>
           </div>
@@ -159,7 +178,7 @@ export default function VocabModule({ words, langCode, onFinish, onProgress }) {
             </button>
           )}
         </div>
-        <p className="stage-note">先建立印象，再用 4 道小测把它们留下来。</p>
+        <p className="stage-note">先建立印象，再用 {questions.length} 道小测把它们留下来。</p>
       </div>
     )
   }
