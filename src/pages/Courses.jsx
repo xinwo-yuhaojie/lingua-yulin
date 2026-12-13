@@ -5,7 +5,6 @@ import { navigate } from '../lib/router.js'
 import { useStore } from '../lib/store.jsx'
 import { getLevelProgress, getLevelUnlocked, isLessonUnlocked } from '../lib/progress.js'
 import { LANGUAGES, LANG_MAP, LEVEL_LESSON_IDS, TYPE_META, getLessonEntry } from '../data/curriculum.js'
-import { getPoliticsProgress } from '../lib/politics.js'
 
 function defaultOpenLevel(lang, progress) {
   for (const level of lang.levels) {
@@ -29,7 +28,6 @@ export default function Courses() {
     (n, level) => n + getLevelProgress(progress, level.id, LEVEL_LESSON_IDS[level.id]).done,
     0
   )
-  const politicsStats = getPoliticsProgress(progress)
 
   const selectLang = (code) => {
     if (code === langCode) return
@@ -98,19 +96,6 @@ export default function Courses() {
           )
         })}
       </div>
-
-      <button type="button" className="politics-entry" onClick={() => navigate('/politics')}>
-        <span className="politics-entry-glyph">政</span>
-        <span className="politics-entry-copy">
-          <span className="politics-entry-kicker">2027 新考纲 · 跨学科专题</span>
-          <strong>考研政治 · 思政专题精练</strong>
-          <span>马原 · 毛中特 · 习思想 · 史纲 · 思修 · 时政</span>
-        </span>
-        <Tag tone="soft">{politicsStats.done}/6 专题</Tag>
-        <span className="politics-entry-action">
-          进入学习 <Icon name="arrow-right" size={15} />
-        </span>
-      </button>
 
       <section className="course-summary">
         <span className="course-watermark" aria-hidden="true">{lang.glyph}</span>

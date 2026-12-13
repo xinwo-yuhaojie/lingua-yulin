@@ -1,0 +1,147 @@
+/* ---------- 学习方向切换 ---------- */
+.side-brand {
+  margin-bottom: 16px;
+}
+
+.track-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 0 6px 18px;
+}
+
+.track-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 6px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  font-size: 11px;
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.track-switch button:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.track-switch button.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.track-switch .icon {
+  opacity: 0.85;
+}
+
+.mobile-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 10.5px;
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.mobile-track:hover {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.mobile-track .icon:last-child {
+  opacity: 0.55;
+}
+
+/* ---------- 政治进度补充统计 ---------- */
+.politics-extra-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 18px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.politics-extra-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-right: 1px solid var(--line-soft);
+}
+
+.politics-extra-stats > div:last-child {
+  border-right: 0;
+}
+
+.politics-extra-stats strong {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.politics-extra-stats strong em {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--muted-2);
+}
+
+.politics-extra-stats span {
+  margin-top: 3px;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+/* 政治最近记录的学科字形 */
+.lesson-type.politics-type {
+  font-family: var(--serif);
+  font-size: 17px;
+  background: #ecdcce;
+  color: #8a4f33;
+}
+
+/* ---------- 成就方向说明 ---------- */
+.achievement-summary strong em {
+  font-style: normal;
+  font-size: 10px;
+  color: var(--muted-2);
+}
+
+.achievement-track-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+
+@media (max-width: 900px) {
+  .mobile-track {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .politics-extra-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .politics-extra-stats > div:nth-child(2) {
+    border-right: 0;
+  }
+  .politics-extra-stats > div:nth-child(1),
+  .politics-extra-stats > div:nth-child(2) {
+    border-bottom: 1px solid var(--line-soft);
+  }
+}

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { StoreProvider, useStore } from './lib/store.jsx'
 import { navigate, useRoute } from './lib/router.js'
+import { useTrack } from './lib/track.js'
 import { BrandMark } from './components/Icon.jsx'
 import { Toasts } from './components/ui.jsx'
 import AppShell from './components/Shell.jsx'
@@ -38,6 +39,11 @@ function RoutedApp() {
   const route = useRoute()
   const page = route.segments[0] || ''
   const isAppPage = APP_PAGES.includes(page) || page === 'lesson'
+  const [track, switchTrack] = useTrack(route.segments)
+  const toolId = page === 'politics' && ['practice', 'mistakes', 'handbook'].includes(route.segments[1])
+    ? `politics-${route.segments[1]}`
+    : null
+  const activeId = toolId || page
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -117,7 +123,9 @@ function RoutedApp() {
     }
     return (
       <>
-        <AppShell active="politics">{toolPages[route.segments[1]]}</AppShell>
+        <AppShell active={activeId} track={track} onSwitchTrack={switchTrack}>
+          {toolPages[route.segments[1]]}
+        </AppShell>
         <Toasts toasts={toasts} onDismiss={dismissToast} />
       </>
     )
@@ -137,15 +145,15 @@ function RoutedApp() {
     courses: <Courses />,
     review: <Review />,
     politics: <Politics />,
-    progress: <Progress />,
+    progress: <Progress track={track} />,
     community: <Community />,
-    achievements: <Achievements />,
+    achievements: <Achievements track={track} />,
     profile: <Profile />
   }
 
   return (
     <>
-      <AppShell active={page}>{pages[page]}</AppShell>
+      <AppShell active={page} track={track} onSwitchTrack={switchTrack}>{pages[page]}</AppShell>
       <Toasts toasts={toasts} onDismiss={dismissToast} />
     </>
   )

@@ -6,7 +6,6 @@ import { useStore } from '../lib/store.jsx'
 import { getRecommendations, getLangEntries, entryUnlocked } from '../lib/path.js'
 import { getStats, getActivityDays, dateKey, getDailyQuests } from '../lib/progress.js'
 import { getLexiconStats } from '../lib/srs.js'
-import { getNextPoliticsModule, getPoliticsProgress } from '../lib/politics.js'
 import { getTier } from '../data/achievements.js'
 import { LANG_MAP, TYPE_META, LEVEL_LESSON_IDS } from '../data/curriculum.js'
 
@@ -42,8 +41,6 @@ export default function Home() {
   const recentPosts = [...posts].sort((a, b) => b.createdAt - a.createdAt).slice(0, 2)
   const lexStats = getLexiconStats(progress)
   const questData = getDailyQuests(progress)
-  const politicsStats = getPoliticsProgress(progress)
-  const nextPolitics = getNextPoliticsModule(progress)
 
   const typeTargets = {}
   Object.keys(TYPE_META).forEach((type) => {
@@ -152,30 +149,6 @@ export default function Home() {
           onClick={() => navigate(lexStats.total ? '/review' : '/courses')}
         >
           {lexStats.total === 0 ? '去建立词库' : lexStats.due > 0 ? '开始复习' : '查看词库'}
-          <Icon name="arrow-right" size={15} />
-        </button>
-      </section>
-
-      <section className="politics-strip">
-        <span className="politics-strip-glyph">政</span>
-        <div className="politics-strip-copy">
-          <p className="kicker"><span>2027</span> 考研政治</p>
-          <h3>六门课程，一张考卷。</h3>
-          <p>
-            {politicsStats.done === 0
-              ? '按 2027 新考纲整理：6 个专题、30 道选择题、6 道材料分析，每题都有官方依据。'
-              : `已完成 ${politicsStats.done}/6 个专题 · 平均准确率 ${politicsStats.avgAccuracy}% · 累计 ${politicsStats.stars} 星`}
-          </p>
-        </div>
-        <div className="politics-strip-progress">
-          <div>
-            <span>专题进度</span>
-            <strong>{politicsStats.done}/6</strong>
-          </div>
-          <Bar value={politicsStats.percent} />
-        </div>
-        <button type="button" className="btn btn-outline btn-sm" onClick={() => navigate('/politics')}>
-          {politicsStats.done === 0 ? '进入专题' : politicsStats.done >= 6 ? '复习专题' : `继续 · ${nextPolitics?.short}`}
           <Icon name="arrow-right" size={15} />
         </button>
       </section>
