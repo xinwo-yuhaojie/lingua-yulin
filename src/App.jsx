@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { StoreProvider, useStore } from './lib/store.jsx'
 import { navigate, useRoute } from './lib/router.js'
-import { useTrack } from './lib/track.js'
+import { TRACKS, useTrack } from './lib/track.js'
 import { BrandMark } from './components/Icon.jsx'
 import { Toasts } from './components/ui.jsx'
 import AppShell from './components/Shell.jsx'
@@ -53,7 +53,7 @@ function RoutedApp() {
     if (!ready) return
     const known = APP_PAGES.includes(page) || ['lesson', '', 'auth', 'onboarding'].includes(page)
     if (!known) {
-      navigate(session ? '/home' : '/')
+      navigate(session ? TRACKS[track].home : '/')
       return
     }
     if (!session) {
@@ -65,8 +65,8 @@ function RoutedApp() {
       if (page !== 'onboarding' && page !== '' && page !== 'auth') navigate('/onboarding')
       return
     }
-    if (page === 'onboarding' || page === 'auth') navigate('/home')
-  }, [ready, session, progress, isAppPage, page])
+    if (page === 'onboarding' || page === 'auth') navigate(TRACKS[track].home)
+  }, [ready, session, progress, isAppPage, page, track])
 
   if (!ready) return <Splash />
 

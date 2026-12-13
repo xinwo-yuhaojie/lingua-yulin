@@ -8,7 +8,7 @@ export const TRACKS = {
 
 const TRACK_KEY = 'yl.track.v1'
 
-function readTrack() {
+export function readTrack() {
   try {
     const value = localStorage.getItem(TRACK_KEY)
     return value === 'politics' ? 'politics' : 'language'

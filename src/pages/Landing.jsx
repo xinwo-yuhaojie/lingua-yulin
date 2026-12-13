@@ -2,6 +2,7 @@ import React from 'react'
 import { BrandMark, Icon } from '../components/Icon.jsx'
 import { useReveal, Ring, Bar, Avatar } from '../components/ui.jsx'
 import { navigate } from '../lib/router.js'
+import { TRACKS, readTrack } from '../lib/track.js'
 import { HERO_IMAGE, COMMUNITY_IMAGE } from '../lib/images.js'
 import { LANGUAGES, TOTAL_LESSONS, TOTAL_WORDS, TYPE_META } from '../data/curriculum.js'
 import { useStore } from '../lib/store.jsx'
@@ -64,12 +65,13 @@ export default function Landing() {
   useReveal()
   const { session, progress } = useStore()
 
+  const homePath = TRACKS[readTrack()].home
   const enterApp = () => {
     if (!session) navigate('/auth?mode=register')
-    else navigate(progress?.onboardingDone ? '/home' : '/onboarding')
+    else navigate(progress?.onboardingDone ? homePath : '/onboarding')
   }
-  const openLogin = () => navigate(session ? '/home' : '/auth')
-  const openSecondary = () => navigate(session ? '/courses' : '/auth')
+  const openLogin = () => navigate(session ? homePath : '/auth')
+  const openSecondary = () => navigate(session ? homePath : '/auth')
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }

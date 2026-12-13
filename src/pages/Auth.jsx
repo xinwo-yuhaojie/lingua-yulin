@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { BrandMark, Icon } from '../components/Icon.jsx'
 import { navigate, useRoute } from '../lib/router.js'
+import { TRACKS, readTrack } from '../lib/track.js'
 import { AUTH_IMAGE } from '../lib/images.js'
 import { useStore } from '../lib/store.jsx'
 
@@ -17,7 +18,7 @@ export default function Auth() {
 
   useEffect(() => {
     if (session && progress) {
-      navigate(progress.onboardingDone ? '/home' : '/onboarding')
+      navigate(progress.onboardingDone ? TRACKS[readTrack()].home : '/onboarding')
     }
   }, [session, progress])
 
