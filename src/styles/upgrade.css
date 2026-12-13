@@ -1,0 +1,890 @@
+/* ---------- 词库复习入口 ---------- */
+.review-strip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(194, 85, 43, 0.075), rgba(255, 253, 247, 0.38));
+}
+
+.review-strip-icon {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+}
+
+.review-strip-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.review-strip-copy .kicker {
+  margin-bottom: 3px;
+}
+
+.review-strip-copy h3 {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.review-strip-copy > p:last-child {
+  margin-top: 2px;
+  font-size: 9.5px;
+  line-height: 1.65;
+  color: var(--muted-2);
+}
+
+.review-strip-meter {
+  flex: 0 0 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.review-strip-meter > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.review-strip-meter span {
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.review-strip-meter strong {
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.review-strip-meter .bar {
+  height: 4px;
+}
+
+.review-strip .btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- 每日任务 ---------- */
+.quest-block .side-footnote {
+  margin-top: 8px;
+}
+
+.quest-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.quest-row {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.quest-row:last-child {
+  border-bottom: 0;
+}
+
+.quest-check {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quest-row.done .quest-check {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: var(--white);
+}
+
+.quest-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quest-copy strong {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.quest-row.done .quest-copy strong {
+  color: var(--muted-2);
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+.quest-copy .bar {
+  height: 3px;
+}
+
+.quest-row.done .quest-copy .bar > span {
+  background: var(--jade);
+}
+
+.quest-progress {
+  font-size: 8px;
+  color: var(--muted-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 进度页词库 ---------- */
+.lexicon-panel {
+  margin-bottom: 24px;
+}
+
+.lexicon-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  gap: 26px;
+  align-items: center;
+}
+
+.lexicon-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line-soft);
+}
+
+.lexicon-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-right: 1px solid var(--line-soft);
+}
+
+.lexicon-stats > div:last-child {
+  border-right: 0;
+}
+
+.lexicon-stats strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.lexicon-stats span {
+  margin-top: 4px;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.lexicon-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.lexicon-progress-head span {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  color: var(--muted-2);
+}
+
+.lexicon-progress-head em {
+  font-family: var(--serif);
+  font-style: normal;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.lexicon-progress .bar {
+  height: 5px;
+}
+
+.lexicon-progress p {
+  margin-top: 8px;
+  font-size: 8.5px;
+  line-height: 1.65;
+  color: var(--muted-2);
+}
+
+/* ---------- 档案导入导出 ---------- */
+.archive-input {
+  display: none;
+}
+
+.archive-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.archive-actions .btn {
+  justify-content: flex-start;
+  font-size: 11px;
+}
+
+.archive-note {
+  margin-top: 10px;
+  font-size: 8.5px;
+  line-height: 1.65;
+  color: var(--muted-2);
+}
+
+/* ---------- 词库复习页 ---------- */
+.review-page {
+  animation: pageIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.review-hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(115deg, rgba(194, 85, 43, 0.08), rgba(255, 253, 247, 0.4));
+}
+
+.review-hero-main {
+  flex: 1;
+  min-width: 240px;
+}
+
+.review-hero-main .kicker {
+  margin-bottom: 6px;
+}
+
+.review-hero-main h2 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+.review-hero-main > p:not(.kicker) {
+  max-width: 480px;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.review-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.review-curve {
+  font-size: 8.5px;
+  letter-spacing: 0.02em;
+  color: var(--muted-2);
+}
+
+.review-curve b {
+  font-family: var(--serif);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+}
+
+.review-hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.review-hero-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 62px;
+}
+
+.review-hero-stats strong {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.review-hero-stats span {
+  margin-top: 3px;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.review-list-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.review-list-head h2 {
+  font-size: 21px;
+}
+
+.review-filters {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-filters button {
+  padding: 8px 12px;
+  border-bottom: 2px solid transparent;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.review-filters button.active {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.word-list {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.word-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) auto 96px;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background 0.2s ease;
+}
+
+.word-row:hover {
+  background: rgba(255, 253, 247, 0.45);
+}
+
+.word-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.word-row-main strong {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.word-row-main span {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 9px;
+  color: var(--muted-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.word-row-meaning {
+  min-width: 0;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+}
+
+.word-row-meaning em {
+  margin-left: 8px;
+  font-style: normal;
+  font-size: 8px;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.word-level {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.level-pips {
+  display: flex;
+  gap: 3px;
+}
+
+.level-pips i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(27, 36, 31, 0.12);
+}
+
+.level-pips i.on {
+  background: var(--accent);
+}
+
+.word-level em {
+  min-width: 38px;
+  font-style: normal;
+  font-size: 8px;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+
+.word-due {
+  font-size: 8.5px;
+  color: var(--muted-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.word-due.is-due {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.review-empty {
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.review-empty .btn {
+  margin-top: 14px;
+}
+
+/* ---------- 复习会话 ---------- */
+.review-session {
+  max-width: 660px;
+  margin: 0 auto;
+  animation: pageIn 0.45s ease both;
+}
+
+.review-session-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.review-session-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.review-session-head button:hover {
+  color: var(--ink);
+}
+
+.review-session-head span {
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.review-session > .bar {
+  height: 3px;
+  margin-bottom: 26px;
+}
+
+.review-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px 46px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.review-card::after {
+  content: '';
+  position: absolute;
+  right: -70px;
+  bottom: -90px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(194, 85, 43, 0.045);
+  pointer-events: none;
+}
+
+.review-lang {
+  margin-bottom: 16px;
+  font-size: 8px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.review-word {
+  position: relative;
+  z-index: 1;
+  font-family: var(--serif);
+  font-size: clamp(42px, 8vw, 64px);
+  font-weight: 500;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.review-reading {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.review-reveal {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-soft);
+  animation: fadeUp 0.35s ease both;
+}
+
+.review-meaning {
+  margin-bottom: 12px;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.review-example {
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.review-example-cn {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--muted-2);
+}
+
+.review-reveal-btn {
+  margin-top: 28px;
+}
+
+.review-meta {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  font-size: 8px;
+  color: var(--muted-2);
+}
+
+.review-ratings {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.rating-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, 0.35);
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.rating-btn strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.rating-btn span {
+  font-size: 8px;
+  color: var(--muted-2);
+}
+
+.rating-btn:hover {
+  border-color: var(--ink-soft);
+  background: var(--white);
+  transform: translateY(-1px);
+}
+
+.rating-btn.again:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+}
+
+.rating-btn.good:hover {
+  border-color: var(--jade);
+  color: var(--jade);
+}
+
+.review-tip {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 9px;
+  color: var(--muted-2);
+}
+
+/* ---------- 复习总结 ---------- */
+.review-summary {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  animation: pageIn 0.45s ease both;
+}
+
+.review-summary .kicker {
+  justify-content: center;
+}
+
+.review-summary h1 {
+  margin: 8px 0 22px;
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.review-summary-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.review-summary-stats {
+  display: flex;
+  gap: 28px;
+  text-align: left;
+}
+
+.review-summary-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.review-summary-stats strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.review-summary-stats span {
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.review-summary-note {
+  max-width: 440px;
+  margin: 0 auto;
+  font-size: 10.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.review-summary-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .lexicon-summary {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .review-hero {
+    gap: 20px;
+  }
+  .review-hero-stats {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 36px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .home-side > .side-block:nth-of-type(3) {
+    grid-column: 1 / -1;
+  }
+  .profile-side .danger-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .review-strip {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 16px 18px;
+  }
+  .review-strip-copy {
+    flex: 1 1 calc(100% - 58px);
+  }
+  .review-strip-meter {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  .review-strip .btn {
+    order: 4;
+    margin-left: auto;
+  }
+  .tab-link {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 2px;
+  }
+  .review-hero {
+    gap: 20px;
+    padding: 20px;
+  }
+  .review-hero > .ring {
+    order: -1;
+  }
+  .review-hero-stats {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .review-hero-stats > div {
+    min-width: 0;
+  }
+  .word-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 12px 2px;
+  }
+  .word-row-meaning {
+    grid-column: 1;
+    font-size: 9.5px;
+    color: var(--muted-2);
+  }
+  .word-level {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .word-due {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 8px;
+  }
+  .lexicon-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lexicon-stats > div:nth-child(2) {
+    border-right: 0;
+  }
+  .lexicon-stats > div:nth-child(1),
+  .lexicon-stats > div:nth-child(2) {
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .review-list-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .review-filters {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .review-strip-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .review-strip-copy h3 {
+    font-size: 12.5px;
+  }
+  .review-strip .btn {
+    width: 100%;
+    order: 5;
+    margin-left: 0;
+  }
+  .review-card {
+    min-height: 340px;
+    padding: 32px 20px 42px;
+  }
+  .review-ratings {
+    gap: 6px;
+  }
+  .rating-btn {
+    padding: 10px 6px;
+  }
+  .rating-btn strong {
+    font-size: 10px;
+  }
+  .review-summary-main {
+    gap: 22px;
+    padding: 22px 8px;
+  }
+  .review-summary-stats {
+    gap: 18px;
+  }
+  .review-summary-stats strong {
+    font-size: 21px;
+  }
+  .review-summary-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+  .review-summary-actions .btn {
+    width: 100%;
+  }
+  .lexicon-stats > div {
+    padding: 12px;
+  }
+  .lexicon-stats strong {
+    font-size: 21px;
+  }
+}

@@ -1,0 +1,939 @@
+/* ---------- 思政冲刺工具 ---------- */
+.politics-tools {
+  margin-top: 42px;
+}
+
+.politics-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.politics-tool {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-height: 180px;
+  padding: 22px 24px;
+  border-right: 1px solid var(--line);
+  text-align: left;
+  transition: background 0.25s ease;
+}
+
+.politics-tool:last-child {
+  border-right: 0;
+}
+
+.politics-tool:hover {
+  background: rgba(255, 253, 247, 0.55);
+}
+
+.politics-tool-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.politics-tool:hover .politics-tool-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+
+.politics-tool strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.politics-tool > span:not(.politics-tool-icon) {
+  font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.politics-tool em {
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.politics-tool i {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  font-style: normal;
+  color: var(--muted-2);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.politics-tool:hover i {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* ---------- 随机自测 ---------- */
+.practice-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.7fr);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.practice-intro-main {
+  padding: 30px 32px;
+}
+
+.practice-intro-main h2 {
+  margin: 6px 0 10px;
+  font-size: clamp(25px, 3.4vw, 34px);
+}
+
+.practice-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 18px 0 22px;
+}
+
+.practice-rules li {
+  display: flex;
+  gap: 10px;
+  font-size: 10.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.practice-rules li span {
+  flex: 0 0 18px;
+  font-family: var(--serif);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.practice-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.practice-xp-note {
+  margin-top: 14px;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.practice-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 24px;
+  border-left: 1px solid var(--line);
+  background: rgba(255, 253, 247, 0.35);
+}
+
+.practice-side-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.practice-side-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.practice-side-stats strong {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.practice-side-stats span {
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.practice-side p {
+  font-size: 9px;
+  line-height: 1.7;
+  color: var(--muted-2);
+}
+
+.practice-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 50px 24px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.practice-empty-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--jade-soft);
+  color: var(--jade);
+  display: grid;
+  place-items: center;
+}
+
+.practice-empty h2 {
+  font-size: 21px;
+}
+
+.practice-empty p {
+  max-width: 420px;
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.practice-empty .practice-actions {
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.practice-quiz-page {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.practice-quiz-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0 14px;
+}
+
+.practice-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.practice-exit:hover {
+  color: var(--ink);
+}
+
+.practice-quiz-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.practice-quiz-title span {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.practice-quiz-title strong {
+  font-family: var(--serif);
+  font-size: 12px;
+}
+
+.practice-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.practice-timer.danger {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.practice-quiz-progress {
+  margin-bottom: 26px;
+}
+
+.practice-quiz-progress .bar {
+  height: 3px;
+}
+
+.practice-quiz-body {
+  padding: 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 247, 0.42);
+}
+
+.practice-question-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 9px;
+  color: var(--muted-2);
+}
+
+.practice-question-meta em {
+  font-style: normal;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.practice-question {
+  margin: 16px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 3vw, 26px);
+  line-height: 1.6;
+}
+
+.practice-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.practice-dots {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.practice-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(27, 36, 31, 0.15);
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.practice-dots button.answered {
+  background: var(--muted-2);
+}
+
+.practice-dots button.current {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.practice-quiz-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.practice-result-head {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.practice-result-head h1 {
+  margin: 8px 0 0;
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.practice-result-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.practice-result-stats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.practice-result-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.practice-result-stats strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.practice-result-stats strong em {
+  font-style: normal;
+  font-size: 9px;
+  color: var(--muted-2);
+}
+
+.practice-result-stats span {
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.practice-result-actions {
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.practice-review-list {
+  border-top: 1px solid var(--line);
+}
+
+.practice-review {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 24px;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.practice-review-index {
+  padding-top: 2px;
+  font-family: var(--serif);
+  font-size: 11px;
+  color: var(--muted-2);
+}
+
+.practice-review-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.practice-review-head em {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.practice-review.ok .practice-review-head em {
+  color: var(--jade);
+}
+
+.practice-review.bad .practice-review-head em {
+  color: var(--accent);
+}
+
+.practice-review h3 {
+  margin: 5px 0 7px;
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.practice-review-answer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 9.5px;
+  line-height: 1.6;
+}
+
+.practice-review-answer span:first-child {
+  color: var(--accent-deep);
+}
+
+.practice-review-answer span:last-child {
+  color: var(--jade);
+}
+
+.practice-review.ok .practice-review-answer span:first-child {
+  color: var(--muted);
+}
+
+.practice-review-explain {
+  margin-top: 6px;
+  font-size: 9.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.practice-review-source {
+  margin-top: 4px;
+  font-size: 8px;
+  color: var(--muted-2);
+}
+
+.practice-review-icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+}
+
+.practice-review.ok .practice-review-icon {
+  background: var(--jade);
+}
+
+.practice-review.bad .practice-review-icon {
+  background: var(--accent);
+}
+
+.practice-result-note {
+  margin-top: 16px;
+  text-align: center;
+}
+
+/* ---------- 错题本 ---------- */
+.mistake-book-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.mistake-book {
+  border-top: 1px solid var(--line);
+}
+
+.mistake-book-item {
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mistake-book-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 8.5px;
+  color: var(--muted-2);
+}
+
+.mistake-book-index {
+  font-family: var(--serif);
+  font-size: 10px;
+  color: var(--muted-2);
+}
+
+.mistake-book-head em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.mistake-book-item h2 {
+  margin: 9px 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mistake-book-answers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.mistake-book-answers .wrong {
+  color: var(--accent-deep);
+}
+
+.mistake-book-answers .right {
+  color: var(--jade);
+}
+
+.mistake-book-explain {
+  margin-top: 7px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.mistake-book-source {
+  margin-top: 4px;
+  font-size: 8px;
+  color: var(--muted-2);
+}
+
+/* ---------- 背诵手册 ---------- */
+.handbook-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.handbook-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 253, 247, 0.5);
+  color: var(--muted-2);
+}
+
+.handbook-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 11px;
+}
+
+.handbook-filters {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.handbook-filters button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.handbook-filters button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.handbook-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.handbook-progress > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 100px;
+}
+
+.handbook-progress span {
+  font-size: 8px;
+  color: var(--muted-2);
+}
+
+.handbook-progress strong {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.handbook-progress .bar {
+  flex: 1;
+  height: 4px;
+}
+
+.handbook-list {
+  border-top: 1px solid var(--line);
+}
+
+.handbook-card {
+  padding: 22px 6px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.2s ease;
+}
+
+.handbook-card.is-mastered {
+  background: rgba(47, 93, 78, 0.035);
+}
+
+.handbook-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.handbook-card-head button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 8.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.handbook-card-head button.mastered {
+  background: var(--jade-soft);
+  border-color: rgba(47, 93, 78, 0.2);
+  color: var(--jade);
+}
+
+.handbook-card h2 {
+  margin: 8px 0 6px;
+  font-family: var(--serif);
+  font-size: 19px;
+}
+
+.handbook-card-body {
+  font-size: 11px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+
+.handbook-card-points {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.handbook-card-points li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.handbook-card-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.handbook-card-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 9px;
+  line-height: 1.6;
+  color: var(--accent-deep);
+}
+
+.handbook-card-note .icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.handbook-card-source {
+  margin-top: 10px;
+  font-size: 8px;
+  color: var(--muted-2);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1080px) {
+  .practice-intro {
+    grid-template-columns: 1fr;
+  }
+  .practice-side {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .practice-side-stats {
+    flex-direction: row;
+    gap: 24px;
+  }
+  .practice-side p {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 900px) {
+  .politics-tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .politics-tool {
+    min-height: 0;
+    padding: 18px 6px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) 20px;
+    gap: 3px 14px;
+    align-items: center;
+  }
+  .politics-tool:last-child {
+    border-bottom: 0;
+  }
+  .politics-tool-icon {
+    grid-row: span 3;
+    margin-bottom: 0;
+  }
+  .politics-tool strong,
+  .politics-tool > span:not(.politics-tool-icon),
+  .politics-tool em {
+    grid-column: 2;
+  }
+  .politics-tool i {
+    position: static;
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    justify-self: end;
+  }
+  .practice-intro-main {
+    padding: 24px 20px;
+  }
+  .practice-result-main {
+    gap: 24px;
+    padding: 22px 8px;
+  }
+  .practice-result-stats {
+    gap: 18px;
+  }
+  .handbook-toolbar {
+    flex-wrap: wrap;
+  }
+  .handbook-print {
+    width: 100%;
+  }
+  .handbook-progress {
+    flex-wrap: wrap;
+  }
+  .handbook-progress .bar {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .politics-tool-grid {
+    border-bottom: 1px solid var(--line);
+  }
+  .practice-side {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
+  .practice-side-stats {
+    gap: 20px;
+  }
+  .practice-side p {
+    max-width: none;
+  }
+  .practice-quiz-body {
+    padding: 20px 16px;
+  }
+  .practice-nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .practice-dots {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .practice-result-head h1 {
+    font-size: 26px;
+  }
+  .practice-result-main {
+    justify-content: space-between;
+  }
+  .practice-result-stats {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .practice-review {
+    grid-template-columns: 24px minmax(0, 1fr) 20px;
+    gap: 8px;
+    padding: 14px 0;
+  }
+  .mistake-book-item h2 {
+    font-size: 13.5px;
+  }
+  .handbook-search {
+    min-width: 100%;
+  }
+  .handbook-card {
+    padding: 18px 2px;
+  }
+  .handbook-card h2 {
+    font-size: 17px;
+  }
+}
+
+@media print {
+  .side,
+  .mobile-bar,
+  .tabbar,
+  .page-head,
+  .handbook-toolbar,
+  .handbook-filters,
+  .handbook-card-head button,
+  .handbook-progress .text-link,
+  .toast-stack,
+  .modal-backdrop {
+    display: none !important;
+  }
+  .shell {
+    display: block;
+  }
+  .shell-main {
+    display: block;
+  }
+  .page-wrap {
+    max-width: none;
+    padding: 0;
+  }
+  body {
+    background: #fff;
+  }
+  .handbook-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-bottom: 1px solid #ccc;
+  }
+  .handbook-card.is-mastered {
+    background: transparent;
+  }
+}
